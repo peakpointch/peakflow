@@ -252,6 +252,7 @@
     "build": "pnpm run clean && tsc",
     "build:time-zones": "pnpm add -D iana-tz-data && node ./scripts/extract-timezones.js",
     "create-module": "node ./scripts/createModule.js",
+    "generate:attributes": "pnpm run build && node ./scripts/generate-attributes.js",
     "format": "prettier . --write",
     "check-format": "prettier . --check",
     "check-types": "tsc --noEmit"

@@ -3,10 +3,65 @@
     "name": "CMS Form Select",
     "enable": true,
     "data": {
-      "data-form-select-target": "true",
-      "data-form-select-source": "true",
-      "data-form-select-option-value": "value",
-      "data-form-select-option-prefix": "prefix"
+      "data-cms-select-id": "value",
+      "data-cms-select-element": "value",
+      "data-cms-select-prefix": "value",
+      "data-cms-select-value": "value",
+      "data-cms-select-wait": "value",
+      "data-cms-select-status": "value"
+    }
+  },
+  {
+    "name": "Payload",
+    "enable": true,
+    "data": {
+      "data-payload-id": "value",
+      "data-payload-element": "value",
+      "data-payload-var": "value"
+    }
+  },
+  {
+    "name": "Collection List",
+    "enable": true,
+    "data": {
+      "data-cms-id": "value",
+      "data-cms-element": "value",
+      "key": "value"
+    }
+  },
+  {
+    "name": "Scroll",
+    "enable": true,
+    "data": {
+      "data-scroll-behavior": "value",
+      "data-scroll-prefix": "value",
+      "data-scroll-href": "value",
+      "data-scroll-to": "value",
+      "data-scroll-offset": "0",
+      "data-scroll-ignore": "true",
+      "data-scroll-global": "true"
+    }
+  },
+  {
+    "name": "Swiper",
+    "enable": true,
+    "data": {
+      "data-swiper-id": "value",
+      "data-swiper-element": "value",
+      "data-swiper-hide-options": "value",
+      "data-allow-touch-move": "true",
+      "data-auto-height": "true",
+      "data-autoplay": "true",
+      "data-autoplay-delay": "4000",
+      "data-centered-slides": "false",
+      "data-free-mode": "false",
+      "data-follow-finger": "false",
+      "data-loop": "true",
+      "data-mousewheel": "false",
+      "data-slides-per-view": "auto",
+      "data-slide-to-clicked-slide": "false",
+      "data-space-between": "0",
+      "data-speed": "400"
     }
   }
 ]
