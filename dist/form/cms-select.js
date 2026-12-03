@@ -145,6 +145,6 @@ CMSSelect.dataset = Dataset.define({
     value: Dataset.String("data-cms-select-value"),
     wait: Dataset.String("data-cms-select-wait"),
     status: Dataset.String("data-cms-select-status"),
-}, { name: "CMS Form Select" });
+}, { name: "CMS Select" });
 CMSSelect.attr = CMSSelect.dataset.attr;
 CMSSelect.attributeSelector = Selector.attr("data-cms-select-element");

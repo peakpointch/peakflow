@@ -1,6 +1,6 @@
 [
   {
-    "name": "CMS Form Select",
+    "name": "CMS Select",
     "enable": true,
     "data": {
       "data-cms-select-id": "value",
