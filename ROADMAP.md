@@ -8,11 +8,19 @@ The `0.3` release should establish the current core architecture as a stable fou
 
 - Stabilize the selector and attribute APIs.
 - Expose and document `BaseComponent` as the main extension point.
-- Stabilize typed payload, renderer, and Collection List APIs.
+- Stabilize typed payload and Collection List APIs.
 - Clarify the supported, experimental, legacy, and internal module boundaries.
 - Keep the package exports aligned with the documented public API.
-- Add enough examples and smoke tests to safely use the supported modules across Peakpoint projects.
+- Add examples and automated tests for the supported modules used across Peakpoint projects.
 - Publish a beta once the core API has stopped undergoing intentional redesign.
+
+## Testing
+
+There are currently no automated tests. Establishing a real test suite is a known gap and a prerequisite for the `0.3` beta.
+
+- Add a test runner and a `pnpm test` command.
+- Start with selector and dataset parsing, payload validation and hydration, Collection List filtering and sorting, and `BaseComponent` behavior.
+- Run tests alongside type checking before merging or publishing releases.
 
 ## After `0.3`
 
