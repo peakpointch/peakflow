@@ -1,4 +1,4 @@
-import Selector from "../selector/index.js";
+import Selector, { Dataset } from "../selector/index.js";
 import { getAllElements, getElement } from "../utils/getelements.js";
 export class CMSSelect {
     constructor(component, options = {}) {
@@ -138,12 +138,13 @@ export class CMSSelect {
         }
     }
 }
-CMSSelect.attr = {
-    id: "data-cms-select-id",
-    element: "data-cms-select-element",
-    prefix: "data-cms-select-prefix",
-    value: "data-cms-select-value",
-    wait: "data-cms-select-wait",
-    status: "data-cms-select-status",
-};
+CMSSelect.dataset = Dataset.define({
+    id: Dataset.String("data-cms-select-id"),
+    element: Dataset.String("data-cms-select-element"),
+    prefix: Dataset.String("data-cms-select-prefix"),
+    value: Dataset.String("data-cms-select-value"),
+    wait: Dataset.String("data-cms-select-wait"),
+    status: Dataset.String("data-cms-select-status"),
+}, { name: "CMS Form Select" });
+CMSSelect.attr = CMSSelect.dataset.attr;
 CMSSelect.attributeSelector = Selector.attr("data-cms-select-element");

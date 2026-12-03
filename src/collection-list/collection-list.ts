@@ -136,11 +136,14 @@ export class CollectionList<
     nestedLists: {},
   };
 
-  public static dataset = Dataset.define<CollectionListAttributes>({
-    id: Dataset.String("data-cms-id"),
-    element: Dataset.String("data-cms-element"),
-    key: Dataset.String("key"),
-  });
+  public static dataset = Dataset.define<CollectionListAttributes>(
+    {
+      id: Dataset.String("data-cms-id"),
+      element: Dataset.String<CollectionListElement, "data-cms-element">("data-cms-element"),
+      key: Dataset.String("key"),
+    },
+    { name: "Collection List" },
+  );
   public static attr = CollectionList.dataset.attr;
 
   public dataset = CollectionList.dataset;

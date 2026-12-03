@@ -1,17 +1,8 @@
-import Selector from "../selector/index.js";
+import Selector, { Dataset } from "../selector/index.js";
 import { getAllElements, getElement } from "../utils/getelements.js";
 
 type CMSSelectElement = "source" | "target" | "option";
 type OnChangeCallback = () => void;
-
-interface CMSSelectAttr {
-  id: string;
-  element: string;
-  prefix: string;
-  value: string;
-  status: string;
-  wait: string;
-}
 
 interface CMSSelectOptions {
   id: string;
@@ -26,15 +17,19 @@ export class CMSSelect {
   public targets: HTMLSelectElement[];
   public values: string[];
   public waitEvent: string;
-  public static attr: CMSSelectAttr = {
-    id: "data-cms-select-id",
-    element: "data-cms-select-element",
-    prefix: "data-cms-select-prefix",
-    value: "data-cms-select-value",
-    wait: "data-cms-select-wait",
-    status: "data-cms-select-status",
-  };
-  public attr: CMSSelectAttr = CMSSelect.attr;
+  public static dataset = Dataset.define(
+    {
+      id: Dataset.String("data-cms-select-id"),
+      element: Dataset.String<CMSSelectElement>("data-cms-select-element"),
+      prefix: Dataset.String("data-cms-select-prefix"),
+      value: Dataset.String("data-cms-select-value"),
+      wait: Dataset.String("data-cms-select-wait"),
+      status: Dataset.String("data-cms-select-status"),
+    },
+    { name: "CMS Select" },
+  );
+  public static attr = CMSSelect.dataset.attr;
+  public attr = CMSSelect.attr;
 
   private onChangeCallbacks: Map<string, OnChangeCallback> = new Map();
 

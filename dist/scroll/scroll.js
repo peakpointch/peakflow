@@ -7,7 +7,7 @@ export const scrollDataset = Dataset.define({
     offset: Dataset.Number("data-scroll-offset"),
     ignore: Dataset.Boolean("data-scroll-ignore"),
     global: Dataset.Boolean("data-scroll-global"),
-});
+}, { name: "Scroll" });
 export const defaultScrollOptions = {
     defaultOffset: 0,
     defaultBehavior: "smooth",

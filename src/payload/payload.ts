@@ -47,11 +47,14 @@ export namespace Payload {
  * to JSON parsing, variable discovery, or hydration.
  */
 export class Payload {
-  public static dataset = Dataset.define({
-    id: Dataset.String("data-payload-id"),
-    element: Dataset.String<PayloadElement>("data-payload-element"),
-    var: Dataset.String("data-payload-var"),
-  });
+  public static dataset = Dataset.define(
+    {
+      id: Dataset.String("data-payload-id"),
+      element: Dataset.String<PayloadElement>("data-payload-element"),
+      var: Dataset.String("data-payload-var"),
+    },
+    { name: "Payload" },
+  );
 
   public static readonly resolvers = {
     /**

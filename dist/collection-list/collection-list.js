@@ -466,7 +466,7 @@ CollectionList.dataset = Dataset.define({
     id: Dataset.String("data-cms-id"),
     element: Dataset.String("data-cms-element"),
     key: Dataset.String("key"),
-});
+}, { name: "Collection List" });
 CollectionList.attr = _a.dataset.attr;
 CollectionList.attributeSelector = Selector.attr(_a.attr.element);
 CollectionList.selector = Selector.instance(_a.attributeSelector, _a.attr, { root: "wrapper" });

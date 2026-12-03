@@ -1,13 +1,6 @@
+import { Dataset } from "../selector/index.js";
 type CMSSelectElement = "source" | "target" | "option";
 type OnChangeCallback = () => void;
-interface CMSSelectAttr {
-    id: string;
-    element: string;
-    prefix: string;
-    value: string;
-    status: string;
-    wait: string;
-}
 interface CMSSelectOptions {
     id: string;
 }
@@ -18,8 +11,30 @@ export declare class CMSSelect {
     targets: HTMLSelectElement[];
     values: string[];
     waitEvent: string;
-    static attr: CMSSelectAttr;
-    attr: CMSSelectAttr;
+    static dataset: Dataset<{
+        id: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-id", string>;
+        element: import("../selector/attributes.js").DatasetAttribute<string, CMSSelectElement>;
+        prefix: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-prefix", string>;
+        value: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-value", string>;
+        wait: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-wait", string>;
+        status: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-status", string>;
+    }>;
+    static attr: import("../selector/attributes.js").AttributeAccessorMap<{
+        id: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-id", string>;
+        element: import("../selector/attributes.js").DatasetAttribute<string, CMSSelectElement>;
+        prefix: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-prefix", string>;
+        value: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-value", string>;
+        wait: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-wait", string>;
+        status: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-status", string>;
+    }>;
+    attr: import("../selector/attributes.js").AttributeAccessorMap<{
+        id: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-id", string>;
+        element: import("../selector/attributes.js").DatasetAttribute<string, CMSSelectElement>;
+        prefix: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-prefix", string>;
+        value: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-value", string>;
+        wait: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-wait", string>;
+        status: import("../selector/attributes.js").DatasetAttribute<"data-cms-select-status", string>;
+    }>;
     private onChangeCallbacks;
     constructor(component: string | HTMLElement, options?: Partial<CMSSelectOptions>);
     private static attributeSelector;

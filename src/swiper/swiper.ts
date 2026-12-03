@@ -58,27 +58,30 @@ interface SwiperAttributes extends Attributes<string, SliderAttribute> {
   speed: Attribute<"data-speed", number>;
 }
 
-const swiperDataset = Dataset.define<SwiperAttributes>({
-  // Custom
-  id: Dataset.String("data-swiper-id"),
-  element: Dataset.String("data-swiper-element"),
-  hide: Dataset.String("data-swiper-hide-options"),
+const swiperDataset = Dataset.define<SwiperAttributes>(
+  {
+    // Custom
+    id: Dataset.String("data-swiper-id"),
+    element: Dataset.String<SliderElement, "data-swiper-element">("data-swiper-element"),
+    hide: Dataset.String<SliderHideOptions, "data-swiper-hide-options">("data-swiper-hide-options"),
 
-  // Swiper
-  allowTouchMove: Dataset.Boolean("data-allow-touch-move", true),
-  autoHeight: Dataset.Boolean("data-auto-height"),
-  autoplay: Dataset.Boolean("data-autoplay", true),
-  autoplayDelay: Dataset.Number("data-autoplay-delay", 4000),
-  centeredSlides: Dataset.Boolean("data-centered-slides", false),
-  freeMode: Dataset.Boolean("data-free-mode", false),
-  followFinger: Dataset.Boolean("data-follow-finger", false),
-  loop: Dataset.Boolean("data-loop", true),
-  mousewheel: Dataset.Boolean("data-mousewheel", false),
-  slidesPerView: Dataset.NumberOrAuto("data-slides-per-view"),
-  slideToClickedSlide: Dataset.Boolean("data-slide-to-clicked-slide", false),
-  spaceBetween: Dataset.Number("data-space-between", 0),
-  speed: Dataset.Number("data-speed", 400),
-});
+    // Swiper
+    allowTouchMove: Dataset.Boolean("data-allow-touch-move", true),
+    autoHeight: Dataset.Boolean("data-auto-height"),
+    autoplay: Dataset.Boolean("data-autoplay", true),
+    autoplayDelay: Dataset.Number("data-autoplay-delay", 4000),
+    centeredSlides: Dataset.Boolean("data-centered-slides", false),
+    freeMode: Dataset.Boolean("data-free-mode", false),
+    followFinger: Dataset.Boolean("data-follow-finger", false),
+    loop: Dataset.Boolean("data-loop", true),
+    mousewheel: Dataset.Boolean("data-mousewheel", false),
+    slidesPerView: Dataset.NumberOrAuto("data-slides-per-view"),
+    slideToClickedSlide: Dataset.Boolean("data-slide-to-clicked-slide", false),
+    spaceBetween: Dataset.Number("data-space-between", 0),
+    speed: Dataset.Number("data-speed", 400),
+  },
+  { name: "Swiper" },
+);
 
 export interface SliderSettings extends BaseSettings {
   options: SwiperOptions;

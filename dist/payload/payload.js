@@ -234,7 +234,7 @@ Payload.dataset = Dataset.define({
     id: Dataset.String("data-payload-id"),
     element: Dataset.String("data-payload-element"),
     var: Dataset.String("data-payload-var"),
-});
+}, { name: "Payload" });
 Payload.resolvers = {
     /**
      * Creates a resolver for values rendered into the DOM by Webflow.

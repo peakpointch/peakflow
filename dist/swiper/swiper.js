@@ -23,7 +23,7 @@ const swiperDataset = Dataset.define({
     slideToClickedSlide: Dataset.Boolean("data-slide-to-clicked-slide", false),
     spaceBetween: Dataset.Number("data-space-between", 0),
     speed: Dataset.Number("data-speed", 400),
-});
+}, { name: "Swiper" });
 /**
  * A Swiper component wrapper for Webflow.
  *

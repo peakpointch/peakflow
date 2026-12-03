@@ -10,15 +10,18 @@ export interface OverrideScrollOptions {
   behavior: ScrollBehavior;
 }
 
-export const scrollDataset = Dataset.define({
-  behavior: Dataset.String<ScrollBehavior, "data-scroll-behavior">("data-scroll-behavior"),
-  prefix: Dataset.String("data-scroll-prefix"),
-  href: Dataset.String("data-scroll-href"),
-  to: Dataset.String("data-scroll-to"),
-  offset: Dataset.Number("data-scroll-offset"),
-  ignore: Dataset.Boolean("data-scroll-ignore"),
-  global: Dataset.Boolean("data-scroll-global"),
-});
+export const scrollDataset = Dataset.define(
+  {
+    behavior: Dataset.String<ScrollBehavior, "data-scroll-behavior">("data-scroll-behavior"),
+    prefix: Dataset.String("data-scroll-prefix"),
+    href: Dataset.String("data-scroll-href"),
+    to: Dataset.String("data-scroll-to"),
+    offset: Dataset.Number("data-scroll-offset"),
+    ignore: Dataset.Boolean("data-scroll-ignore"),
+    global: Dataset.Boolean("data-scroll-global"),
+  },
+  { name: "Scroll" },
+);
 
 export const defaultScrollOptions: DefaultScrollOptions = {
   defaultOffset: 0,
