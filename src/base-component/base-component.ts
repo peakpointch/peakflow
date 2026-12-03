@@ -1,13 +1,11 @@
-import type { LogLevel, LogLevelNames } from "loglevel";
+import type { LogLevelNames } from "loglevel";
 import Logger from "../logger/index.js";
 import {
   Selector,
   type AttributeAccessorMap,
   type AttributeSelector,
   type BaseAttributes,
-  type InstanceDefaultOptions,
   type InstanceSelector,
-  type SelectOptions,
 } from "../selector/index.js";
 import { mergeOptions } from "../utils/index.js";
 import type { PartialOptions } from "../typeutils/index.js";

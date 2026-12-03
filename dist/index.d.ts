@@ -1,6 +1,7 @@
 export { peakflow as default } from "./peakflow/index.js";
 export * from "./peakflow/index.js";
 export * from "./accordion/index.js";
+export * from "./base-component/index.js";
 export * from "./selector/index.js";
 export * from "./cal/index.js";
 export * from "./canvas/index.js";

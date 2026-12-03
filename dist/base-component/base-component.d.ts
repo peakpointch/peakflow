@@ -1,6 +1,6 @@
 import type { LogLevelNames } from "loglevel";
 import Logger from "../logger/index.js";
-import { type AttributeAccessorMap, type AttributeSelector, type BaseAttributes, type InstanceSelector, type SelectOptions } from "../selector/index.js";
+import { type AttributeAccessorMap, type AttributeSelector, type BaseAttributes, type InstanceSelector } from "../selector/index.js";
 import type { PartialOptions } from "../typeutils/index.js";
 export interface BaseSettings {
     id: string;
@@ -22,6 +22,6 @@ export declare abstract class BaseComponent<Elements extends string, Settings ex
     enableLogging(level?: LogLevelNames): void;
     protected static attributeSelector: AttributeSelector<any>;
     static selector: InstanceSelector<any>;
-    static select: <U extends Element = HTMLElement>(this: unknown, element: any, instance?: string, options?: SelectOptions) => U;
-    static selectAll: <U extends Element = HTMLElement>(this: unknown, element: any, instance?: string, options?: SelectOptions) => NodeListOf<U>;
+    static select: <U extends Element = HTMLElement>(this: unknown, element: any, instance?: string, options?: import("../selector/selector.js").SelectOptions) => U;
+    static selectAll: <U extends Element = HTMLElement>(this: unknown, element: any, instance?: string, options?: import("../selector/selector.js").SelectOptions) => NodeListOf<U>;
 }

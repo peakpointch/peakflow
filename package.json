@@ -15,6 +15,10 @@
       "types": "./dist/accordion/index.d.ts",
       "default": "./dist/accordion/index.js"
     },
+    "./base-component": {
+      "types": "./dist/base-component/index.d.ts",
+      "default": "./dist/base-component/index.js"
+    },
     "./cal": {
       "types": "./dist/cal/index.d.ts",
       "default": "./dist/cal/index.js"
@@ -140,6 +144,9 @@
     "*": {
       "accordion": [
         "dist/accordion/index.d.ts"
+      ],
+      "base-component": [
+        "dist/base-component/index.d.ts"
       ],
       "cal": [
         "dist/cal/index.d.ts"
