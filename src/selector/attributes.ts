@@ -6,10 +6,14 @@ import type { IsUnknown } from "type-fest";
 
 export type Attribute<N extends string = string, T = string> = N | DatasetAttribute<N, T>;
 
+/** Built-in kinds used by the Dataset factory methods. Custom kinds are also allowed. */
+export type DatasetAttributeKind = "string" | "boolean" | "number" | "numberOrAuto";
+
 export type DatasetAttribute<N extends string = string, T = unknown> = {
   name: N;
   type: AttributeType<T>;
   default?: T;
+  kind?: DatasetAttributeKind | string;
 };
 
 export type Attributes<T extends string = string, K extends string = string> = {
@@ -60,20 +64,38 @@ type ResolveString<T> = IsAny<T> extends true ? string : [T] extends [never] ? s
 // ====== Implementations ======
 // =============================
 
+export interface DatasetOptions {
+  name?: string;
+  enabled?: boolean;
+}
+
 export class Dataset<T extends Attributes> {
   public attr: AttributeAccessorMap<T>;
   public definition: DatasetAttributes<T>;
+  public readonly name?: string;
+  public readonly enabled: boolean;
+
+  private static readonly registry = new Set<Dataset<any>>();
 
   // ============================
   // ====== Initialization ======
   // ============================
 
-  private constructor(attributes: DatasetAttributes<T>) {
+  private constructor(attributes: DatasetAttributes<T>, options: DatasetOptions = {}) {
     this.attr = Attr.define(attributes as any as T);
     this.definition = attributes;
+    this.name = options.name;
+    this.enabled = options.enabled ?? true;
+
+    if (this.name) {
+      Dataset.registry.add(this);
+    }
   }
 
-  public static define<T extends Attributes<keyof T & string>>(attributes: T): Dataset<T> {
+  public static define<T extends Attributes<keyof T & string>>(
+    attributes: T,
+    options?: DatasetOptions,
+  ): Dataset<T> {
     const definition = Object.entries(attributes).reduce(
       (acc, [key, val]: [string, Attribute<string, unknown>]) => {
         acc[key] = {
@@ -86,7 +108,35 @@ export class Dataset<T extends Attributes> {
       {} as DatasetAttributes<T>,
     );
 
-    return new Dataset(definition);
+    return new Dataset(definition, options);
+  }
+
+  public static getRegistered(): readonly Dataset<any>[] {
+    return [...Dataset.registry];
+  }
+
+  public getExampleData(): Record<string, string> {
+    return Object.values(this.definition).reduce<Record<string, string>>((data, attribute) => {
+      data[attribute.name] = Dataset.exampleValue(attribute);
+      return data;
+    }, {});
+  }
+
+  private static exampleValue(attribute: DatasetAttribute): string {
+    if (attribute.default !== undefined && attribute.default !== null) {
+      return String(attribute.default);
+    }
+
+    switch (attribute.kind) {
+      case "boolean":
+        return "true";
+      case "number":
+        return "0";
+      case "numberOrAuto":
+        return "auto";
+      default:
+        return "value";
+    }
   }
 
   public static defineAttribute<N extends string>(attr: N): DatasetAttribute<N, string>;
@@ -98,12 +148,14 @@ export class Dataset<T extends Attributes> {
       result = {
         name: attr,
         type: Dataset.String(attr).type,
+        kind: "string",
       };
     } else {
       result = {
         name: attr.name,
         type: attr.type || Dataset.String(attr.name).type,
         default: attr.default,
+        kind: attr.kind,
       };
     }
 
@@ -149,6 +201,7 @@ export class Dataset<T extends Attributes> {
     return {
       name,
       default: defaultValue as unknown as ResolveString<T>,
+      kind: "string",
       type: (val, attr) => (val ?? attr.default ?? "") as unknown as ResolveString<T>,
     };
   }
@@ -157,6 +210,7 @@ export class Dataset<T extends Attributes> {
     return {
       name,
       default: defaultValue,
+      kind: "boolean",
       type: (val, attr) => {
         if (val === null) {
           return attr.default ?? false;
@@ -180,6 +234,7 @@ export class Dataset<T extends Attributes> {
     return {
       name,
       default: defaultValue,
+      kind: "number",
       type: (val, attr) => {
         const n = parseFloat(val);
         return !isNaN(n) ? n : attr.default;
@@ -194,6 +249,7 @@ export class Dataset<T extends Attributes> {
     return {
       name,
       default: defaultValue,
+      kind: "numberOrAuto",
       type: (val, attr) => {
         const n = parseFloat(val);
         return val === "auto" ? "auto" : !isNaN(n) ? n : attr.default;

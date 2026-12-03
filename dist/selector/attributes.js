@@ -1,15 +1,17 @@
-// =============================
-// ====== Implementations ======
-// =============================
 export class Dataset {
     // ============================
     // ====== Initialization ======
     // ============================
-    constructor(attributes) {
+    constructor(attributes, options = {}) {
         this.attr = Attr.define(attributes);
         this.definition = attributes;
+        this.name = options.name;
+        this.enabled = options.enabled ?? true;
+        if (this.name) {
+            Dataset.registry.add(this);
+        }
     }
-    static define(attributes) {
+    static define(attributes, options) {
         const definition = Object.entries(attributes).reduce((acc, [key, val]) => {
             acc[key] = {
                 accessor: key,
@@ -17,7 +19,31 @@ export class Dataset {
             };
             return acc;
         }, {});
-        return new Dataset(definition);
+        return new Dataset(definition, options);
+    }
+    static getRegistered() {
+        return [...Dataset.registry];
+    }
+    getExampleData() {
+        return Object.values(this.definition).reduce((data, attribute) => {
+            data[attribute.name] = Dataset.exampleValue(attribute);
+            return data;
+        }, {});
+    }
+    static exampleValue(attribute) {
+        if (attribute.default !== undefined && attribute.default !== null) {
+            return String(attribute.default);
+        }
+        switch (attribute.kind) {
+            case "boolean":
+                return "true";
+            case "number":
+                return "0";
+            case "numberOrAuto":
+                return "auto";
+            default:
+                return "value";
+        }
     }
     static defineAttribute(attr) {
         let result;
@@ -25,6 +51,7 @@ export class Dataset {
             result = {
                 name: attr,
                 type: Dataset.String(attr).type,
+                kind: "string",
             };
         }
         else {
@@ -32,6 +59,7 @@ export class Dataset {
                 name: attr.name,
                 type: attr.type || Dataset.String(attr.name).type,
                 default: attr.default,
+                kind: attr.kind,
             };
         }
         return result;
@@ -62,6 +90,7 @@ export class Dataset {
         return {
             name,
             default: defaultValue,
+            kind: "string",
             type: (val, attr) => (val ?? attr.default ?? ""),
         };
     }
@@ -69,6 +98,7 @@ export class Dataset {
         return {
             name,
             default: defaultValue,
+            kind: "boolean",
             type: (val, attr) => {
                 if (val === null) {
                     return attr.default ?? false;
@@ -89,6 +119,7 @@ export class Dataset {
         return {
             name,
             default: defaultValue,
+            kind: "number",
             type: (val, attr) => {
                 const n = parseFloat(val);
                 return !isNaN(n) ? n : attr.default;
@@ -99,6 +130,7 @@ export class Dataset {
         return {
             name,
             default: defaultValue,
+            kind: "numberOrAuto",
             type: (val, attr) => {
                 const n = parseFloat(val);
                 return val === "auto" ? "auto" : !isNaN(n) ? n : attr.default;
@@ -106,6 +138,7 @@ export class Dataset {
         };
     }
 }
+Dataset.registry = new Set();
 export class Attr {
     static define(attributes) {
         const attr = Object.entries(attributes).reduce((acc, [key, attr]) => {

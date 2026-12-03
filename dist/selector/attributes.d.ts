@@ -1,9 +1,12 @@
 import type { IsUnknown } from "type-fest";
 export type Attribute<N extends string = string, T = string> = N | DatasetAttribute<N, T>;
+/** Built-in kinds used by the Dataset factory methods. Custom kinds are also allowed. */
+export type DatasetAttributeKind = "string" | "boolean" | "number" | "numberOrAuto";
 export type DatasetAttribute<N extends string = string, T = unknown> = {
     name: N;
     type: AttributeType<T>;
     default?: T;
+    kind?: DatasetAttributeKind | string;
 };
 export type Attributes<T extends string = string, K extends string = string> = {
     [U in T]: Attribute<K, any>;
@@ -22,11 +25,21 @@ export type AttributeAccessorMap<T extends Attributes = Attributes> = {
 };
 type IsAny<T> = boolean extends (T extends never ? true : false) ? true : false;
 type ResolveString<T> = IsAny<T> extends true ? string : [T] extends [never] ? string : T;
+export interface DatasetOptions {
+    name?: string;
+    enabled?: boolean;
+}
 export declare class Dataset<T extends Attributes> {
     attr: AttributeAccessorMap<T>;
     definition: DatasetAttributes<T>;
+    readonly name?: string;
+    readonly enabled: boolean;
+    private static readonly registry;
     private constructor();
-    static define<T extends Attributes<keyof T & string>>(attributes: T): Dataset<T>;
+    static define<T extends Attributes<keyof T & string>>(attributes: T, options?: DatasetOptions): Dataset<T>;
+    static getRegistered(): readonly Dataset<any>[];
+    getExampleData(): Record<string, string>;
+    private static exampleValue;
     static defineAttribute<N extends string>(attr: N): DatasetAttribute<N, string>;
     static defineAttribute<N extends string, T>(attr: Attribute<N, T>): DatasetAttribute<N, T>;
     static parse<T extends Attributes>(element: Element, attributes: DatasetAttributes<T>): ParsedAttributes<T>;
